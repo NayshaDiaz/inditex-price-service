@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: price-service
+  
+  datasource:
+    url: jdbc:h2:mem:pricedb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: 
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console		
+  sql:
+    init:
+      mode: always
+
+  # Configuración de JPA / Hibernate
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true # Útil para ver las consultas de prioridad en la consola
+    properties:
+      hibernate:
+        format_sql: true
+    defer-datasource-initialization: true
+
+# Configuración de Swagger (Muy valorado en la prueba)
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
